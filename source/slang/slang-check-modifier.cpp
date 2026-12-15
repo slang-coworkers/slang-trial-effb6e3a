@@ -1090,6 +1090,29 @@ Modifier* SemanticsVisitor::validateAttribute(
             return nullptr;
         }
     }
+    else if (as<UnscopedEnumAttribute>(attr))
+    {
+        if (attr->args.getCount() != 0)
+        {
+            getSink()->diagnose(Diagnostics::TooManyArguments{
+                .got = attr->args.getCount(),
+                .expected = 0,
+                .location = attr->loc});
+            return nullptr;
+        }
+
+        // `enum class` specifies a scoped enumeration, so a user-written `[UnscopedEnum]`
+        // contradicts it. The attribute that the parser synthesizes for an anonymous enum or
+        // for `-unscoped-enum` does not reach this check.
+        auto enumDecl = as<EnumDecl>(attrTarget);
+        if (enumDecl && enumDecl->classTokenLoc.isValid())
+        {
+            getSink()->diagnose(Diagnostics::UnscopedEnumAttributeOnEnumClass{
+                .attr = attr,
+                .classLoc = enumDecl->classTokenLoc});
+            return nullptr;
+        }
+    }
     else if (const auto derivativeMemberAttr = as<DerivativeMemberAttribute>(attr);
              derivativeMemberAttr)
     {
