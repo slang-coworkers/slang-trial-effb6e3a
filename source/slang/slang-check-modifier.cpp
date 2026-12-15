@@ -1104,13 +1104,16 @@ Modifier* SemanticsVisitor::validateAttribute(
         // `enum class` specifies a scoped enumeration, so a user-written `[UnscopedEnum]`
         // contradicts it. The attribute that the parser synthesizes for an anonymous enum or
         // for `-unscoped-enum` does not reach this check.
+        //
+        // The attribute is still returned as checked: in `enum class E { A } e;` the modifiers
+        // are shared with `e`, which would otherwise check the attribute again and report it as
+        // misplaced.
         auto enumDecl = as<EnumDecl>(attrTarget);
         if (enumDecl && enumDecl->classTokenLoc.isValid())
         {
             getSink()->diagnose(Diagnostics::UnscopedEnumAttributeOnEnumClass{
                 .attr = attr,
                 .classLoc = enumDecl->classTokenLoc});
-            return nullptr;
         }
     }
     else if (const auto derivativeMemberAttr = as<DerivativeMemberAttribute>(attr);

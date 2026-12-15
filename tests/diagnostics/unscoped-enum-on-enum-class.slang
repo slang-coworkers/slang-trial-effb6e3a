@@ -62,6 +62,14 @@ enum class
     C,
 }
 
+// The variable shares the modifiers of the enum, but the conflict is reported only once.
+[UnscopedEnum] enum class InlineEnum { H } inlineValue;
+/*CHECK:
+ ^^^^^^^^^^^^ error E32007
+ ^^^^^^^^^^^^ '[UnscopedEnum]' cannot be combined with 'enum class'
+                    ^^^^^ 'class' specifies a scoped enumeration
+*/
+
 // The attribute takes no arguments.
 [UnscopedEnum(1)]
 /*CHECK:
