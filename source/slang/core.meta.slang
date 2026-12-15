@@ -4295,6 +4295,7 @@ attribute_syntax [disable_array_flattening] : DisableArrayFlatteningAttribute;
 
 /// Marks a enum type as an unscoped enum. The enum cases of an unscoped enum are not scoped within the enum type, and can be
 /// referenced directly without the enum type name.
+/// It is an error to apply this attribute to an enum declared with `enum class`.
 __attributeTarget(EnumDecl)
 attribute_syntax [UnscopedEnum] : UnscopedEnumAttribute;
 

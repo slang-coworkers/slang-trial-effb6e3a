@@ -66,7 +66,8 @@ to add member functions, constructors, interface conformances, and similar featu
 > - The `slangc` command-line option `-unscoped-enum` makes all named enumerations unscoped, except those
 >   that are declared using **`'enum class'`**.
 > - The [\[UnscopedEnum\]](../../../core-module-reference/attributes/unscopedenum-08.html) attribute in the
->   modifier list explicitly declares an unscoped enumeration.
+>   modifier list explicitly declares an unscoped enumeration. It is an error to specify this attribute
+>   for an enumeration declared using **`'enum class'`**.
 > - An anonymous enumeration is unscoped.
 >
 > However, please note that unscoped enumerations are subject to deprecation and removal, and should therefore
