@@ -5950,7 +5950,10 @@ static Decl* parseEnumDecl(Parser* parser)
     // TODO: diagnose this with a warning some day, and move
     // toward deprecating it.
     //
-    bool isEnumClass = AdvanceIf(parser, "class");
+    Token classToken;
+    bool isEnumClass = AdvanceIf(parser, "class", &classToken);
+    if (isEnumClass)
+        decl->classTokenLoc = classToken.loc;
     bool isUnscoped = false;
 
     if (!isEnumClass)

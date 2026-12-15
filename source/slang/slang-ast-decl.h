@@ -445,6 +445,9 @@ class EnumDecl : public AggTypeDecl
 {
     FIDDLE(...)
     FIDDLE() Type* tagType = nullptr;
+
+    // Location of the `class` keyword of an `enum class` declaration; invalid for a plain `enum`.
+    SourceLoc classTokenLoc = SourceLoc();
 };
 
 // A single case in an enum.

@@ -2859,6 +2859,14 @@ warning(
     }
 )
 
+err(
+    "unscoped-enum-attribute-on-enum-class",
+    32007,
+    "conflicting enumeration scope",
+    span { loc = "attr:Modifier", message = "'[UnscopedEnum]' cannot be combined with 'enum class'" },
+    span { loc = "classLoc", message = "'class' specifies a scoped enumeration" }
+)
+
 -- 303xx: interfaces and associated types
 
 err(

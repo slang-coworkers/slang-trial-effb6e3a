@@ -239,7 +239,7 @@ enum Channel
 }
 ```
 
-Unlike C/C++, `enum` types in Slang are always scoped by default (like `enum class` in C++). You can write `enum class` in Slang if it makes you happy, but it isn't required. If you want an `enum` type to be unscoped, you can use the `[UnscopedEnum]` attribute:
+Unlike C/C++, `enum` types in Slang are always scoped by default (like `enum class` in C++). You can write `enum class` in Slang if it makes you happy, but it isn't required. If you want an `enum` type to be unscoped, you can use the `[UnscopedEnum]` attribute (which cannot be combined with `enum class`):
 
 ```csharp
 [UnscopedEnum]
